@@ -6,6 +6,7 @@ import {
   CoverPage,
   ExperiencePage,
   LearningPage,
+  MetuCubePage,
   SkillsPage,
 } from './components/FolioPages';
 import { ProjectFourBoxPage } from './components/ProjectFourBoxPage';
@@ -24,8 +25,9 @@ const PAGE_NAV = [
   { num: '05', label: 'ADCS' },
   { num: '06', label: 'ShroudX' },
   { num: '07', label: 'MIT ToT' },
-  { num: '08', label: 'Learning' },
-  { num: '09', label: 'Contact' },
+  { num: '08', label: 'METUCube' },
+  { num: '09', label: 'Service' },
+  { num: '10', label: 'Contact' },
 ];
 
 export function App() {
@@ -36,28 +38,32 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#141210] text-[#090807]">
-      {/* Sticky Web Toolbar (hidden during PDF export via .no-print) */}
+    <div className="min-h-screen bg-[#03050B] text-[#F1F5F9]">
+      {/* Sticky Atmospheric Toolbar with chromatic dispersion rule */}
       <nav
         aria-label="Portfolio page navigation"
-        className="no-print sticky top-0 z-40 bg-[#090807]/95 backdrop-blur-md border-b border-[#3e3b32]"
+        className="no-print sticky top-0 z-40 bg-[#040711]/92 backdrop-blur-md"
       >
-        <div className="max-w-[1280px] mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-3">
+        <div className="max-w-[1280px] mx-auto px-3 sm:px-6 h-13 flex items-center justify-between gap-3">
           <a
             href="#page-01"
-            className="font-mono text-xs font-bold tracking-wider text-[#e0ddd8] hover:text-[#88a2bd] shrink-0"
+            className="font-display text-sm font-black tracking-tight uppercase text-[#F1F5F9] hover:text-[#60A5FA] transition-colors shrink-0 flex items-center gap-2"
           >
-            LUKA.BUACHIDZE <span className="text-[#718fa7] hidden sm:inline">// 01–09</span>
+            <span className="inline-block w-2 h-2 rounded-full bg-[#FF8C24] shadow-[0_0_8px_#FF8C24]" />
+            <span>LUKA BUACHIDZE</span>
+            <span className="font-mono text-[10px] font-medium text-[#64748B] hidden sm:inline">
+              01—10
+            </span>
           </a>
 
-          <div className="flex items-center gap-1 overflow-x-auto py-1 font-mono text-[10.5px]">
+          <div className="flex items-center gap-0.5 overflow-x-auto py-1 font-mono text-[10.5px]">
             {PAGE_NAV.map((item) => (
               <a
                 key={item.num}
                 href={`#page-${item.num}`}
-                className="px-2 py-1 text-[#b1bdca] hover:text-[#e0ddd8] hover:bg-[#1d6291]/35 border border-transparent hover:border-[#718fa7]/50 whitespace-nowrap transition-colors"
+                className="px-2 py-1 text-[#CBD5E1] hover:text-white hover:bg-[#111A30] rounded-sm whitespace-nowrap transition-colors tracking-wide"
               >
-                <span className="text-[#c6b7a2] mr-1">{item.num}</span>
+                <span className="text-[#60A5FA] font-semibold mr-1">{item.num}</span>
                 <span className="hidden md:inline">{item.label}</span>
               </a>
             ))}
@@ -67,17 +73,18 @@ export function App() {
             type="button"
             onClick={handlePrintPdf}
             title="Opens print dialog — choose 'Save as PDF' with Background graphics enabled (16:9 Landscape)"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#1d6291] hover:bg-[#718fa7] text-[#e0ddd8] hover:text-[#090807] font-mono text-[10.5px] font-bold tracking-wider transition-colors cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#2563EB] hover:bg-[#FF8C24] text-white hover:text-[#03050B] rounded-sm font-mono text-[10.5px] font-bold tracking-wider uppercase transition-colors cursor-pointer shrink-0"
           >
             <Download className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">EXPORT 9-PAGE PDF</span>
+            <span className="hidden sm:inline">EXPORT PDF</span>
             <span className="sm:hidden">PDF</span>
           </button>
         </div>
+        <div className="h-[2px] w-full mach-rule-subtle" />
       </nav>
 
-      {/* 9-Page Engineering Dossier Stack: 05-07 Projects together, 08 Learning, 09 Contact */}
-      <main className="print-stack max-w-[1328px] mx-auto px-3 sm:px-6 py-6 sm:py-8 flex flex-col gap-6 sm:gap-8">
+      {/* 10-Page Mach Horizon Portfolio Stack */}
+      <main className="print-stack max-w-[1328px] mx-auto px-3 sm:px-6 py-5 sm:py-7 flex flex-col gap-5 sm:gap-7">
         <CoverPage />
         <AboutPage />
         <SkillsPage />
@@ -95,37 +102,41 @@ export function App() {
           project={PROJECT_MIT_TOT}
           onInspectMedia={setLightboxAsset}
         />
+        <MetuCubePage onInspectMedia={setLightboxAsset} />
         <LearningPage />
         <ClosingPage onPrintPdf={handlePrintPdf} />
       </main>
 
-      {/* Lightbox Modal for Inspecting Plots & Hardware Photos */}
+      {/* Smooth Dark Lightbox Modal */}
       {lightboxAsset && (
         <div
-          className="no-print fixed inset-0 z-50 bg-[#090807]/88 backdrop-blur-sm flex items-center justify-center p-4"
+          className="no-print fixed inset-0 z-50 bg-[#03050B]/92 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setLightboxAsset(null)}
         >
           <div
-            className="max-w-5xl w-full bg-[#e0ddd8] border-2 border-[#1d6291] shadow-[0_24px_80px_rgba(0,0,0,0.65)] overflow-hidden"
+            className="max-w-5xl w-full bg-[#0C1222] border border-[#1E2C4A] shadow-[0_32px_96px_rgba(0,0,0,0.85)] overflow-hidden rounded-sm"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-4 py-3 bg-[#090807] text-[#e0ddd8] flex items-center justify-between gap-4 border-b border-[#3e3b32]">
+            <div className="h-[2px] w-full mach-rule" />
+            <div className="px-5 py-3 bg-[#060A14] text-[#F1F5F9] flex items-center justify-between gap-4 border-b border-[#1E2C4A]">
               <div className="min-w-0">
-                <div className="font-mono text-xs sm:text-sm font-bold text-[#88a2bd] truncate">
+                <div className="font-display text-sm sm:text-base font-bold tracking-tight truncate">
                   {lightboxAsset.title}
                 </div>
-                <div className="text-[11px] text-[#c6b7a2] mt-0.5">{lightboxAsset.caption}</div>
+                <div className="font-mono text-[11px] text-[#8A9BB8] mt-0.5">
+                  {lightboxAsset.caption}
+                </div>
               </div>
               <button
                 type="button"
                 onClick={() => setLightboxAsset(null)}
-                className="p-1.5 border border-[#718fa7]/50 text-[#e0ddd8] hover:bg-[#1d6291] cursor-pointer shrink-0"
+                className="p-1.5 bg-[#111A30] border border-[#1E2C4A] text-[#F1F5F9] hover:bg-[#FF8C24] hover:text-[#03050B] hover:border-[#FF8C24] cursor-pointer shrink-0 transition-colors rounded-sm"
                 aria-label="Close lightbox"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="p-3 bg-[#090807] flex items-center justify-center">
+            <div className="p-4 bg-[#03050B] flex items-center justify-center">
               <img
                 src={lightboxAsset.src}
                 alt={lightboxAsset.title}

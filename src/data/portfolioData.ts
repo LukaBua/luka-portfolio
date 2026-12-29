@@ -3,6 +3,7 @@ import fig2SefiRecovery from '../assets/figures/fig2_sefi_recovery_trajectory.pn
 import shroudxBarnardBlink from '../assets/figures/shroudx_barnard_blink.gif';
 import shroudxBarnardDiff from '../assets/figures/shroudx_barnard_diff.png';
 import shroudxFlickerScatter from '../assets/figures/shroudx_flicker_scatter.png';
+import metucubeRender from '../assets/projects/metucube_render.gif';
 import mitTotCameraFront from '../assets/projects/mit_tot_camera_front.jpg';
 import mitTotDebugging from '../assets/projects/mit_tot_debugging.jpg';
 import mitTotRoverTrack from '../assets/projects/mit_tot_rover_track.jpg';
@@ -28,11 +29,11 @@ export const PROFILE = {
   originStory:
     "I have always enjoyed everything about hardware—from helping my neighbor fix a chicken coop door when I was 8 to watching Cowboy Bebop and admiring the flying vehicles in Emperors of the Galaxy. That fascination led me to aerospace engineering for its potential in humanity's future, even though the sector is not yet in first-phase development in my country.",
   currentRoleNote:
-    'Studying Aerospace Engineering in a 100% English-medium curriculum at METU, serving as Cohort Representative (2024–25) and International Integration Lead (2025–26). Recently joined METUCube inside the Thermal Subsystem on a 3U CubeSat scheduled to complete within 6 months.',
+    'Studying Aerospace Engineering in a 100% English-medium curriculum at METU, serving as Cohort Representative (2024–25) and International Integration Lead (2025–26). Active in METUCube S3 Lab (Thermal & ADCS Subsystems — see Folio 08).',
   outsideProjectsNote:
-    'Outside coursework, I founded a commercial robotics venture (Cyber Infinity) and pursue independent spacecraft ADCS research and NASA Space Apps astrometry software.',
+    'Outside coursework, I build autonomous robotics, spacecraft GNC simulations, and space-telescope astrometry tools—detailed in Sections 04–07.',
   nextGoalNote:
-    'Ready to work on any aerospace-related project, internship, or mission worldwide across flight hardware, thermal control, autonomous GNC, and space systems engineering.',
+    'Targeting hands-on spacecraft hardware, thermal control, autonomous GNC, and space systems engineering teams.',
 };
 
 export const SKILLS_LIST: SkillEntry[] = [
@@ -83,7 +84,7 @@ export const SKILLS_LIST: SkillEntry[] = [
     name: 'CNC / Laser / PCB Fab',
     icon: 'cnc',
     category: 'CAD & Fabrication',
-    level: 'Intermediate',
+    level: 'Advanced',
     evidence: 'Industrial CNC milling, laser structural cutting & motherboard printing',
   },
 
@@ -120,14 +121,14 @@ export const SKILLS_LIST: SkillEntry[] = [
     name: 'Venture & Team Leadership',
     icon: 'leadership',
     category: 'Soft Skills',
-    level: 'Intermediate',
+    level: 'Advanced',
     evidence: 'Coordinating multi-disciplinary engineering teams & student cohorts',
   },
   {
     name: 'Mentoring & Judging',
     icon: 'mentoring',
     category: 'Soft Skills',
-    level: 'Intermediate',
+    level: 'Advanced',
     evidence: 'Advising student builders on hardware scoping & technical evaluations',
   },
 ];
@@ -135,7 +136,7 @@ export const SKILLS_LIST: SkillEntry[] = [
 export const SPOKEN_LANGUAGES: SpokenLanguageEntry[] = [
   { language: 'Georgian', flag: 'ge', level: 'Native', evidence: 'Primary mother tongue' },
   { language: 'English', flag: 'gb', level: 'Fluent (C1–C2)', evidence: '100% English degree · AA ENG 101/211' },
-  { language: 'Russian', flag: 'ru', level: 'Fluent', evidence: 'Bilingual working fluency' },
+  { language: 'Russian', flag: 'ru', level: 'B2', evidence: 'Upper-intermediate working proficiency' },
   { language: 'Turkish', flag: 'tr', level: 'Conversational', evidence: 'Daily operations · TURK 105' },
 ];
 
@@ -205,31 +206,31 @@ export const PROJECT_ADCS: ProjectPageData = {
   ],
   boxes: {
     problem: {
-      headline: 'SEFI reboots cause classical PID windup in LEO',
+      headline: 'Solar storms reset satellites and spin them out',
       points: [
-        'COTS CubeSat MCUs in 550 km SSO suffer radiation-induced SEFIs and watchdog resets that wipe volatile controller memory.',
-        'PID integral windup post-reboot drives reaction wheels past their 5.0 mN·m stall cap (151.26° worst-case PID loss at 1000x flux).',
+        'Radiation hits low-orbit CubeSats and triggers sudden computer reboots that wipe controller memory.',
+        'Standard PID control over-corrects after a reboot, pushing wheels to their limit (151° worst-case loss).',
       ],
     },
     approach: {
-      headline: 'Dual-layer PID + memoryless INT8 PPO architecture',
+      headline: 'Pair precise control with a storm-proof AI backup',
       points: [
-        'Built a 6-DoF SO(3) simulator (RK4 Δt=0.05 s) with gravity-gradient, drag, magnetic, SRP torques & a 6-state MEKF.',
-        'Trained a stateless PPO policy (zero hidden state to corrupt) paired via FSM: PID for fine pointing, PPO for storm safe-mode.',
+        'Simulated realistic orbital physics (gravity, drag, magnetic fields & solar pressure) in 3D.',
+        'Used PID for calm pointing, switching automatically to a memoryless AI policy during radiation resets.',
       ],
     },
     result: {
-      headline: '4.3x smaller storm excursion & Cortex-M feasibility',
+      headline: '4.3× safer during extreme storms & MCU-ready',
       points: [
-        'Across 1,400 flights (0x–1000x flux), PPO bounded storm error to 35.07°, cut mean error by 46.8%, and saved ~30% actuator effort.',
-        'INT8 quantization shrunk weights from 21.0 KB to 5.3 KB (0.41 ms on Cortex-M7, 4.1% of 100 Hz budget); 0.201° nominal PID lock.',
+        'Across 1,400 flights, peak storm error stayed at 35° with 47% lower average error and 30% less torque.',
+        'Compressed to just 5.3 KB — fast enough to run in real time on a low-power spacecraft chip (0.41 ms).',
       ],
     },
     learnt: {
-      headline: 'Attitude control cannot be validated in isolation',
+      headline: 'Never test flight control alone',
       points: [
-        'A real spacecraft runs OS/RTOS, RF comms, data acquisition & payload tasks concurrently on shared silicon.',
-        'An OS-level SEU indirectly stalls attitude execution—future work must co-simulate RTOS, comms & data faults with ADCS.',
+        'Real satellites share one chip across radio comms, sensor logging, and attitude control.',
+        'Next step: co-simulate operating-system crashes and comms delays alongside the control loop.',
       ],
     },
   },
@@ -269,40 +270,40 @@ export const PROJECT_SHROUDX: ProjectPageData = {
   ],
   boxes: {
     problem: {
-      headline: 'Turn raw SPHEREx cutouts into honest motion tools',
+      headline: 'Make NASA telescope data easy to inspect',
       points: [
-        'SPHEREx frames lack ZODI subtraction and set SOURCE bit 21 on good pixels—naive flags != 0 masking drops real stars.',
-        'Needed a public web pipeline converting coordinates into wavelength-matched Blink, Stack & Difference maps.',
+        'Raw SPHEREx infrared images contain background glow and confusing pixel flags that erase real stars.',
+        'We needed a public web tool where anyone can enter coordinates and see stars move over time.',
       ],
     },
     approach: {
-      headline: '32-bit flag decoding, TAN alignment & Gaia DR3 fit',
+      headline: 'Automated sky-cleaning, alignment & comparison',
       points: [
-        'Built FastAPI + Astropy backend querying IRSA SIA2/TAP .fits.gz cutouts, subtracting ZODI + 3σ sky in <=0.10 µm windows.',
-        'Reprojected onto North-up East-left TAN grids (6.15"/px) and ran WLS proper-motion/parallax fitting + Gaia DR3 cross-match.',
+        'Built a Python backend that downloads NASA images, removes background glare, and stacks matching colors.',
+        'Aligned frames to a common sky grid and cross-checked measured star motion against the Gaia catalog.',
       ],
     },
     result: {
-      headline: 'Working Stack/Diff pipeline & 0.76σ Gaia agreement',
+      headline: 'Live sky-motion viewer matching NASA/Gaia data',
       points: [
-        'Validated eps Ind B proper motion at 4.6075 ± 0.1540 "/yr (0.76σ vs Gaia DR3 4.6842 "/yr) & 1.05% <=0.5d matched-λ stability.',
-        'Delivered React 19 explorer, <10 MB animated GIF export & offline 100-trial toroidal blind mover search (movers.py).',
+        'Measured nearby star motion accurately within 0.76σ of official Gaia catalog benchmarks.',
+        'Shipped a React web explorer that exports animated Blink GIFs (<10 MB) and Difference maps.',
       ],
     },
     learnt: {
-      headline: 'Compute & calibration limits shape scientific UX',
+      headline: 'Honest limits beat forced answers',
       points: [
-        'Surfacing honest failures (R Draconis 0/8 saturated epochs; RW Aurigae 5.06σ DISAGREE) beats forced curve fitting.',
-        'Learned to size backend compute and pre-warm heavy WCS reprojections before multi-judge live traffic.',
+        'Clearly flagging noisy or saturated stars builds far more scientific trust than hiding bad data.',
+        'Heavy image processing needs caching ready before dozens of judges open the site at once.',
       ],
     },
   },
   lostMarks: {
     title: 'WHERE I LOST MARKS // HACKATHON POST-MORTEM',
     points: [
-      'Time & unfinished scope: could not finish all planned modules before deadline (movers.py stayed offline, unwired from UI).',
-      'Color flicker penalty: residual chromatic scatter (8.47% ± 1.84% at w = 0.02 µm across 204 frames) remained unresolved and hurt our win.',
-      'Server bottleneck (1 vCPU / 1 GB RAM): live webpage slowed sharply when multiple judges computed FITS stacks simultaneously.',
+      'Unfinished scope: our offline moving-object finder stayed separate from the main web UI.',
+      'Color flicker: ~8.5% brightness wobble across narrow infrared bands remained unresolved.',
+      'Small server (1 vCPU / 1 GB RAM): live page slowed down when judges loaded images together.',
     ],
   },
   media: [
@@ -352,31 +353,31 @@ export const PROJECT_MIT_TOT: ProjectPageData = {
   ],
   boxes: {
     problem: {
-      headline: 'Real-time vision tracking & collision avoidance on a floor track',
+      headline: 'Track targets and avoid obstacles autonomously',
       points: [
-        'MIT Training of Trainers (ToT) engineering challenge under strict cohort timing and compact onboard rover hardware.',
-        'Needed simultaneous camera color-target tracking and obstacle avoidance without stalling under uneven arena lighting.',
+        'Strict competition deadline with compact onboard hardware inside an MIT-led robotics cohort.',
+        'The rover had to follow color targets and dodge obstacles under uneven indoor arena lighting.',
       ],
     },
     approach: {
-      headline: 'Calibrated sensitivity arrays + closed-loop steering',
+      headline: 'Vision camera + live on-track sensor tuning',
       points: [
-        'Integrated a servo-mounted front USB vision camera with obstacle sensors and onboard compute on a 4-wheel chassis.',
-        'Calibrated color-recognition thresholds and sensor sensitivity arrays directly on the evaluation track to stabilize steering.',
+        'Mounted a servo-aimed USB camera alongside obstacle sensors on a custom 4-wheel rover.',
+        'Tuned color thresholds and steering response directly on the real track instead of guessing.',
       ],
     },
     result: {
-      headline: '#1 evaluation score & Best Prototype on evaluation day',
+      headline: 'Fault-free run during final evaluation',
       points: [
-        'Completed the autonomous tracking and obstacle-avoidance evaluation cleanly with zero hardware or software faults.',
-        'Achieved #1 overall (1* / Best Prototype) under two MIT PhD mentors as the youngest participant in the cohort.',
+        'Completed autonomous tracking and obstacle avoidance cleanly with zero hardware or code faults.',
+        'Led the cohort in both mechanical reliability and live responsiveness.',
       ],
     },
     learnt: {
-      headline: 'Field calibration against real terrain beats desk assumptions',
+      headline: 'Real floors beat desk assumptions',
       points: [
-        'Bench tuning breaks under floor glare and wheel slip—iterating directly against live track sensor readings locked reliability.',
-        'Demonstrated how tightly mechanical packaging, sensor placement, and control software couple on physical robots.',
+        'Lab settings break under floor glare and wheel slip — live tuning locked in reliability.',
+        'Good placement of sensors and wiring matters just as much as the control code.',
       ],
     },
   },
@@ -411,29 +412,70 @@ export const PROJECT_MIT_TOT: ProjectPageData = {
   ],
 };
 
+export const METUCUBE_DATA = {
+  title: 'METUCube — The First CubeSat of METU',
+  subtitle: 'S3 Lab (Small Space Systems Laboratory) · Active Thermal & ADCS Subsystems Member',
+  renderSrc: metucubeRender,
+  specs: [
+    { label: 'CLASS / MASS', value: '3U · ~2.8 kg' },
+    { label: 'ORBIT', value: '~550 km SSO' },
+    { label: 'LIFETIME', value: '3 Years' },
+    { label: 'PAYLOAD', value: 'MS + LWIR' },
+    { label: 'FOCUS', value: 'Disaster Monitor' },
+  ],
+  overview:
+    "METU's first full-scale satellite development effort, engineered in-house by S3 Lab students in a Sun-Synchronous Orbit for global disaster coverage and multi-day revisit.",
+  objectives: [
+    {
+      num: '01',
+      title: 'Post-Disaster Assessment',
+      desc: 'Floods, earthquakes & wildfires — damage estimation, recovery planning & recurrence prevention.',
+    },
+    {
+      num: '02',
+      title: 'Early Warning (Onboard AI)',
+      desc: 'Investigating near real-time wildfire detection via onboard data & deep learning analysis.',
+    },
+    {
+      num: '03',
+      title: 'Environmental Monitoring',
+      desc: 'Continuous observation of forests, farmland & water bodies for food security and pollution tracking.',
+    },
+  ],
+  payloads: [
+    {
+      tag: 'OPTICAL',
+      name: 'Multispectral Imaging (4-Cam)',
+      detail: 'Red, Green, Blue & Near-IR bands combined for vegetation, soil & water analysis at 35 m resolution.',
+    },
+    {
+      tag: 'INFRARED',
+      name: 'Thermal LWIR Camera',
+      detail: 'Long-wave infrared heat-signature sensing for wildfire, drought & volcanic activity monitoring.',
+    },
+  ],
+  myRole: {
+    heading: 'Thermal & ADCS Subsystems Contributor',
+    points: [
+      'Performed orbital Tmin / Tmax extreme temperature calculations supporting passive thermal survival margins.',
+      'Executed technical report revisions and cross-checked subsystem documentation for engineering consistency.',
+      'Ran verification simulation checks against prior thermal & ADCS baseline models documented by the team.',
+      'Supporting ongoing Thermal Subsystem analysis alongside dual-subsystem exposure in ADCS.',
+    ],
+  },
+  baselineRef: {
+    citation: 'Ref: Özdemir et al., AIAC-2025-152 (13th Ankara Int. Aerospace Conf., Sept 2025)',
+    note: 'Prior published CDR baseline: passive thermal (−10°C to +50°C via 6-node MATLAB + ESATAN), 47.5 Wh LiPo / 19 solar cells, Al 6061-T6 frame, RPi CM5 + NASA cFS OBC, in-house sun sensor & 0.19 A·m² magnetorquers.',
+  },
+  partners: [
+    { role: 'FUNDING & REVIEW', name: 'APSCO' },
+    { role: 'HOST DEPT.', name: 'METU Aerospace' },
+    { role: 'TECH SUPPORT', name: 'TÜBİTAK UZAY' },
+    { role: 'PROJECT MGMT.', name: 'TUA' },
+  ],
+};
+
 export const LEARNING_ENTRIES: LearningEntry[] = [
-  {
-    id: 'metucube-thermal',
-    title: 'METUCube — 3U CubeSat Thermal Subsystem Onboarding',
-    provider: 'METUCube Student Space Organization (METU)',
-    date: 'Nov 2026 – May 2027 (6-Mo Build)',
-    format: 'In-Person Hardware Team',
-    keyTask: 'Thermal analysis & subsystem budgeting for a student-built 3U CubeSat.',
-    constraint: '3U mass/surface-area envelope and orbital hot/cold survival bounds.',
-    tools: 'Excel thermal budgets, MATLAB numerical checks, subsystem documentation',
-    output: 'Active Thermal Subsystem contributor targeting 6-month hardware completion.',
-  },
-  {
-    id: 'mit-tot-cert',
-    title: 'MIT Training of Trainers (ToT) Mechatronics Cohort',
-    provider: 'MIT PhD Instructional Program · Georgia',
-    date: '2023',
-    format: 'In-Person Cohort',
-    keyTask: 'Intensive hands-on vision, sensor calibration, and autonomous control workshop.',
-    constraint: 'Rapid build cycle under live track lighting and compact hardware budgets.',
-    tools: 'Camera color recognition, sensitivity sensor arrays, closed-loop steering',
-    output: 'Completed top evaluation (#1 / 1*) under direct review from two MIT PhDs.',
-  },
   {
     id: 'space-apps-kaspi',
     title: 'NASA Space Apps Challenge — Local Judge & Mentor',

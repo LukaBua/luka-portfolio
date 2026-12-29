@@ -44,39 +44,39 @@ export const OrbitalGimbal: React.FC<OrbitalGimbalProps> = ({ compact = false })
     scene.add(rootGroup);
 
     const slateMat = new THREE.MeshBasicMaterial({
-      color: 0x1d6291,
+      color: 0x2563eb,
       wireframe: true,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.72,
     });
 
     const steelMat = new THREE.MeshBasicMaterial({
-      color: 0x88a2bd,
+      color: 0x93c5fd,
       wireframe: true,
       transparent: true,
       opacity: 0.72,
     });
 
     const darkCoreMat = new THREE.MeshBasicMaterial({
-      color: 0x090807,
+      color: 0x060a14,
       transparent: true,
-      opacity: 0.9,
+      opacity: 0.94,
     });
 
     const sandMat = new THREE.MeshBasicMaterial({
-      color: 0xc6b7a2,
+      color: 0xff8c24,
       wireframe: true,
       transparent: true,
-      opacity: 0.78,
+      opacity: 0.85,
     });
 
     const refRing = new THREE.Mesh(
       new THREE.RingGeometry(2.32, 2.35, 64),
       new THREE.MeshBasicMaterial({
-        color: 0x718fa7,
+        color: 0xffffff,
         side: THREE.DoubleSide,
         transparent: true,
-        opacity: 0.32,
+        opacity: 0.28,
       })
     );
     rootGroup.add(refRing);
@@ -99,7 +99,7 @@ export const OrbitalGimbal: React.FC<OrbitalGimbalProps> = ({ compact = false })
     cubeSatGroup.add(
       new THREE.LineSegments(
         new THREE.EdgesGeometry(busGeo),
-        new THREE.LineBasicMaterial({ color: 0xe0ddd8, transparent: true, opacity: 0.92 })
+        new THREE.LineBasicMaterial({ color: 0xf1f5f9, transparent: true, opacity: 0.95 })
       )
     );
 
@@ -114,14 +114,14 @@ export const OrbitalGimbal: React.FC<OrbitalGimbalProps> = ({ compact = false })
     cubeSatGroup.add(
       new THREE.LineSegments(
         axisGeo,
-        new THREE.LineBasicMaterial({ color: 0x718fa7, transparent: true, opacity: 0.55 })
+        new THREE.LineBasicMaterial({ color: 0xff8c24, transparent: true, opacity: 0.72 })
       )
     );
     innerGimbal.add(cubeSatGroup);
 
     const orbitCurve = new THREE.Mesh(
       new THREE.TorusGeometry(2.48, 0.009, 6, 72),
-      new THREE.MeshBasicMaterial({ color: 0x88a2bd, transparent: true, opacity: 0.35 })
+      new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.58 })
     );
     orbitCurve.rotation.x = Math.PI / 2.6;
     orbitCurve.rotation.y = Math.PI / 7;
@@ -129,7 +129,7 @@ export const OrbitalGimbal: React.FC<OrbitalGimbalProps> = ({ compact = false })
 
     const satNode = new THREE.Mesh(
       new THREE.OctahedronGeometry(0.08, 0),
-      new THREE.MeshBasicMaterial({ color: 0xc6b7a2, wireframe: true })
+      new THREE.MeshBasicMaterial({ color: 0xffd28e, wireframe: true })
     );
     orbitCurve.add(satNode);
 
@@ -203,22 +203,22 @@ export const OrbitalGimbal: React.FC<OrbitalGimbalProps> = ({ compact = false })
 
   return (
     <div
-      className={`relative w-full bg-[#090807] border border-[#718fa7]/45 flex flex-col justify-between select-none overflow-hidden ${
-        compact ? 'h-[195px]' : 'h-[260px]'
+      className={`relative w-full bg-[#060A14] border border-[#1E2C4A] flex flex-col justify-between select-none overflow-hidden rounded-sm ${
+        compact ? 'h-[225px]' : 'h-[260px]'
       }`}
     >
       <div className="relative z-10 flex items-center justify-between px-3 pt-2 font-mono text-[10px]">
-        <div className="flex items-center gap-1.5 text-[#b1bdca]">
-          <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#88a2bd] animate-pulse" />
+        <div className="flex items-center gap-1.5 text-[#F1F5F9] font-bold">
+          <span className="inline-block w-2 h-2 rounded-full bg-[#FF8C24] shadow-[0_0_8px_#FF8C24] animate-pulse" />
           <span>3U ADCS GIMBAL // 3-AXIS RW</span>
         </div>
         <button
           type="button"
           onClick={() => setStormMode((prev) => !prev)}
-          className={`px-2 py-0.5 text-[9px] font-mono uppercase tracking-wider border transition-all cursor-pointer ${
+          className={`px-2 py-0.5 text-[9px] font-mono font-bold uppercase tracking-wider border transition-all cursor-pointer rounded-sm ${
             stormMode
-              ? 'border-[#c6b7a2] bg-[#493716]/75 text-[#e0ddd8]'
-              : 'border-[#718fa7]/60 bg-[#1d6291]/30 text-[#b1bdca] hover:border-[#b1bdca]'
+              ? 'border-[#FF8C24] bg-[#FF8C24] text-[#03050B]'
+              : 'border-[#3B82F6]/55 bg-[#2563EB]/25 text-[#93C5FD] hover:bg-[#2563EB] hover:text-white'
           }`}
         >
           {stormMode ? '1000x STORM [PPO]' : 'NOMINAL [PID + PPO]'}
@@ -227,11 +227,11 @@ export const OrbitalGimbal: React.FC<OrbitalGimbalProps> = ({ compact = false })
 
       <div ref={mountRef} className="absolute inset-0 z-0" />
 
-      <div className="relative z-10 flex items-center justify-between gap-2 px-3 pb-2 pt-1.5 font-mono text-[9.5px] text-[#a0947e] border-t border-[#3e3b32]/80 bg-[#090807]/85">
-        <div ref={telemetryRef} className="text-[#b1bdca]">
+      <div className="relative z-10 flex items-center justify-between gap-2 px-3 pb-2 pt-1.5 font-mono text-[9.5px] text-[#8A9BB8] border-t border-[#1E2C4A] bg-[#060A14]/88">
+        <div ref={telemetryRef} className="text-[#F1F5F9] font-semibold">
           Q:[0.98, 0.12, -0.08, 0.04] // ERR: 0.21°
         </div>
-        <span className="text-[#88a2bd]">LEO 550km // RK4 Δt=0.05s</span>
+        <span className="text-[#FFD28E] font-semibold">LEO 550km // RK4 Δt=0.05s</span>
       </div>
     </div>
   );

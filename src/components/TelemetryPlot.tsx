@@ -188,10 +188,10 @@ export const TelemetryPlot: React.FC = () => {
   const xTicks = [0, 5, 10, 15, 20];
 
   return (
-    <div className="bg-[#090807] border border-[#718fa7]/45 p-3 select-none">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#3e3b32]">
-        <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#b1bdca]">
-          <Activity className="w-3 h-3 text-[#88a2bd]" />
+    <div className="bg-[#060A14] border border-[#1E2C4A] p-3 select-none rounded-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#1E2C4A]">
+        <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold text-[#F1F5F9] uppercase tracking-wider">
+          <Activity className="w-3.5 h-3.5 text-[#60A5FA]" />
           <span>{mode.shortCode}</span>
         </div>
         <div className="flex items-center gap-1 font-mono text-[9.5px]">
@@ -203,10 +203,10 @@ export const TelemetryPlot: React.FC = () => {
                 key={tabKey}
                 type="button"
                 onClick={() => setActiveTab(tabKey)}
-                className={`px-2 py-0.5 border cursor-pointer transition-colors ${
+                className={`px-2 py-0.5 border font-semibold uppercase cursor-pointer transition-colors rounded-sm ${
                   isSelected
-                    ? 'bg-[#1d6291] border-[#88a2bd] text-[#e0ddd8] font-semibold'
-                    : 'bg-[#090807] border-[#3e3b32] text-[#a0947e] hover:text-[#e0ddd8]'
+                    ? 'bg-[#2563EB] border-[#3B82F6] text-white'
+                    : 'bg-[#0C1222] border-[#1E2C4A] text-[#94A3B8] hover:text-white hover:border-[#3B82F6]'
                 }`}
               >
                 {tab.label}
@@ -218,13 +218,13 @@ export const TelemetryPlot: React.FC = () => {
 
       <div className="flex flex-wrap items-center justify-between gap-2 py-1.5 font-mono text-[10px]">
         <div className="flex items-center gap-3">
-          <span className="text-[#a0947e]">
-            t=<strong className="text-[#e0ddd8]">{activeTime.toFixed(1)}s</strong>
+          <span className="text-[#8A9BB8]">
+            t=<strong className="text-[#F1F5F9]">{activeTime.toFixed(1)}s</strong>
           </span>
-          <span className="text-[#88a2bd]">
+          <span className="text-[#60A5FA]">
             PPO: <strong>{activeSample.ppo.toFixed(2)}{mode.yUnit}</strong>
           </span>
-          <span className="text-[#c6b7a2]">
+          <span className="text-[#FF8C24]">
             PID: <strong>{activeSample.pid.toFixed(2)}{mode.yUnit}</strong>
           </span>
         </div>
@@ -232,7 +232,7 @@ export const TelemetryPlot: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsPlaying((p) => !p)}
-            className="inline-flex items-center gap-1 px-1.5 py-0.5 border border-[#3e3b32] text-[#b1bdca] hover:border-[#88a2bd] text-[9px] cursor-pointer"
+            className="inline-flex items-center gap-1 px-1.5 py-0.5 border border-[#1E2C4A] text-[#CBD5E1] hover:border-[#60A5FA] hover:text-white text-[9px] font-semibold cursor-pointer transition-colors rounded-sm"
           >
             {isPlaying ? <Pause className="w-2.5 h-2.5" /> : <Play className="w-2.5 h-2.5" />}
             <span>{isPlaying ? 'PAUSE' : 'PLAY'}</span>
@@ -240,7 +240,7 @@ export const TelemetryPlot: React.FC = () => {
           <button
             type="button"
             onClick={() => setScanTime(0)}
-            className="inline-flex items-center gap-1 px-1.5 py-0.5 border border-[#3e3b32] text-[#b1bdca] hover:border-[#88a2bd] text-[9px] cursor-pointer"
+            className="inline-flex items-center gap-1 px-1.5 py-0.5 border border-[#1E2C4A] text-[#CBD5E1] hover:border-[#60A5FA] hover:text-white text-[9px] cursor-pointer transition-colors rounded-sm"
             aria-label="Reset telemetry sweep"
           >
             <RotateCcw className="w-2.5 h-2.5" />
@@ -251,14 +251,14 @@ export const TelemetryPlot: React.FC = () => {
       <svg
         ref={svgRef}
         viewBox={`0 0 ${width} ${height}`}
-        className="w-full h-[175px] block cursor-crosshair bg-[#090807]"
+        className="w-full h-[190px] block cursor-crosshair bg-[#040711]"
         onMouseMove={handlePointerMove}
         onMouseLeave={() => setHoverTime(null)}
       >
         <defs>
           <linearGradient id="ppoPalGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#1d6291" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#1d6291" stopOpacity="0.02" />
+            <stop offset="0%" stopColor="#2563EB" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#2563EB" stopOpacity="0.02" />
           </linearGradient>
         </defs>
 
@@ -266,8 +266,8 @@ export const TelemetryPlot: React.FC = () => {
           const y = yForVal(val);
           return (
             <g key={`y-${val}`}>
-              <line x1={padLeft} y1={y} x2={padLeft + plotW} y2={y} stroke="#718fa7" strokeOpacity="0.2" strokeDasharray="3 3" />
-              <text x={padLeft - 6} y={y + 3} textAnchor="end" className="fill-[#a0947e] font-mono text-[9px]">
+              <line x1={padLeft} y1={y} x2={padLeft + plotW} y2={y} stroke="#93C5FD" strokeOpacity="0.14" strokeDasharray="3 3" />
+              <text x={padLeft - 6} y={y + 3} textAnchor="end" className="fill-[#8A9BB8] font-mono text-[9px]">
                 {val}
               </text>
             </g>
@@ -278,8 +278,8 @@ export const TelemetryPlot: React.FC = () => {
           const x = xForTime(tVal);
           return (
             <g key={`x-${tVal}`}>
-              <line x1={x} y1={padTop} x2={x} y2={padTop + plotH} stroke="#718fa7" strokeOpacity="0.16" strokeDasharray="3 3" />
-              <text x={x} y={padTop + plotH + 14} textAnchor="middle" className="fill-[#a0947e] font-mono text-[9px]">
+              <line x1={x} y1={padTop} x2={x} y2={padTop + plotH} stroke="#93C5FD" strokeOpacity="0.1" strokeDasharray="3 3" />
+              <text x={x} y={padTop + plotH + 14} textAnchor="middle" className="fill-[#8A9BB8] font-mono text-[9px]">
                 {tVal}s
               </text>
             </g>
@@ -291,23 +291,23 @@ export const TelemetryPlot: React.FC = () => {
           y1={thresholdY}
           x2={padLeft + plotW}
           y2={thresholdY}
-          stroke="#c6b7a2"
+          stroke="#FFD28E"
           strokeWidth="1"
           strokeDasharray="5 3"
           strokeOpacity="0.7"
         />
-        <text x={padLeft + plotW - 4} y={thresholdY - 4} textAnchor="end" className="fill-[#c6b7a2] font-mono text-[8.5px]">
+        <text x={padLeft + plotW - 4} y={thresholdY - 4} textAnchor="end" className="fill-[#FFD28E] font-mono text-[8.5px]">
           {mode.thresholdLabel}
         </text>
 
         <polygon points={ppoPolygon} fill="url(#ppoPalGrad)" />
-        <polyline fill="none" stroke="#c6b7a2" strokeWidth="1.8" strokeDasharray="5 3" points={pidPoints.join(' ')} />
-        <polyline fill="none" stroke="#88a2bd" strokeWidth="2.2" points={ppoPoints.join(' ')} />
+        <polyline fill="none" stroke="#FF8C24" strokeWidth="1.9" strokeDasharray="5 3" points={pidPoints.join(' ')} />
+        <polyline fill="none" stroke="#60A5FA" strokeWidth="2.4" points={ppoPoints.join(' ')} />
 
-        <line x1={scanX} y1={padTop} x2={scanX} y2={padTop + plotH} stroke="#e0ddd8" strokeWidth="1" strokeOpacity="0.65" />
-        <circle cx={scanX} cy={yForVal(activeSample.pid)} r="3.5" fill="#090807" stroke="#c6b7a2" strokeWidth="1.8" />
-        <circle cx={scanX} cy={yForVal(activeSample.ppo)} r="4" fill="#88a2bd" stroke="#e0ddd8" strokeWidth="1.3" />
-        <rect x={padLeft} y={padTop} width={plotW} height={plotH} fill="none" stroke="#3e3b32" strokeWidth="1" />
+        <line x1={scanX} y1={padTop} x2={scanX} y2={padTop + plotH} stroke="#F1F5F9" strokeWidth="1" strokeOpacity="0.6" />
+        <circle cx={scanX} cy={yForVal(activeSample.pid)} r="3.5" fill="#060A14" stroke="#FF8C24" strokeWidth="2" />
+        <circle cx={scanX} cy={yForVal(activeSample.ppo)} r="4" fill="#60A5FA" stroke="#F1F5F9" strokeWidth="1.3" />
+        <rect x={padLeft} y={padTop} width={plotW} height={plotH} fill="none" stroke="#1E2C4A" strokeWidth="1" />
       </svg>
     </div>
   );
